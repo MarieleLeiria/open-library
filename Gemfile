@@ -64,3 +64,9 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+
+
+gem 'httparty'
+gem 'bcrypt', '~> 3.1.18'
+gem 'fiddle'

@@ -1,0 +1,98 @@
+
+<h1>Olá <%= current_user.name %>!</h1>
+
+<input type="text" id="search-input" placeholder="Digite o nome do livro">
+<button id="search-button">Buscar</button>
+
+<h2>Resultados da Busca</h2>
+<div id="search-results"></div>
+
+<h2>Meus Livros</h2>
+
+ <ul id="user-books">
+  <% current_user.books.each do |book| %>
+    <li data-id="<%= book.open_library_id %>">
+      <%= book.title %> — <%= book.author %>
+    </li>
+  <% end %>
+</ul>
+    
+  <script>
+
+  const userBookIds = <%= raw current_user.book_ids.to_json %>;
+
+  const userBooksUl = document.getElementById("user-books");
+
+  function addBookToList(book) {
+
+    const li = document.createElement("li");
+    li.dataset.id = book.id;
+    li.innerHTML = `
+        ${book.title}
+        <button class="remove-book-btn" data-id="${book.id}">Remover</button>
+      `;
+    userBooksUl.appendChild(li);
+
+    li.querySelector(".remove-book-btn").addEventListener("click", async (e) => {
+      const bookId = e.target.dataset.id;
+      const userId = <%= current_user.id %>;
+
+      const res = await fetch(`/users/${userId}/remove_book`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ book_id: bookId })
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        li.remove();
+        const index = userBookIds.indexOf(bookId);
+        if (index > -1) userBookIds.splice(index, 1);
+        const searchBtn = document.querySelector(`#search-results button[data-id='${bookId}']`);
+        if (searchBtn) searchBtn.disabled = false;
+      }
+    });
+  }
+
+  document.getElementById("search-button").addEventListener("click", async () => {
+    const query = document.getElementById("search-input").value;
+    const res = await fetch(`/books/search?q=${encodeURIComponent(query)}`);
+    const books = await res.json();
+
+    const container = document.getElementById("search-results");
+    container.innerHTML = "";
+
+    books.forEach(book => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <strong>${book.title}</strong> - ${book.author || 'Autor desconhecido'}
+        <button ${userBookIds.includes(book.id) ? "disabled" : ""} data-id="${book.id}">Selecionar</button>
+      `;
+      container.appendChild(div);
+
+      const btn = div.querySelector("button");
+      btn.addEventListener("click", async () => {
+        const userId = <%= current_user.id %>;
+        await fetch(`/users/${userId}/add_book`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+          },
+          body: JSON.stringify({ book_id: book.id })
+        });
+
+        btn.disabled = true;
+        userBookIds.push(book.id);
+
+        addBookToList(book);
+      });
+    });
+  });
+ <%= raw current_user.book_ids.map { |book_id|
+  "addBookToList({ id: '#{book_id}', title: '#{book_id}' });"
+}.join("\n") %>
+</script>

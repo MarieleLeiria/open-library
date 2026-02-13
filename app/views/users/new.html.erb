@@ -1,0 +1,27 @@
+<h2>Cadastro</h2>
+
+<%= form_with model: @user, url: signup_path, method: :post, local: true do |f| %>
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name, placeholder: "Nome", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email, placeholder: "E-mail", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password %><br>
+    <%= f.password_field :password, placeholder: "Senha", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %><br>
+    <%= f.password_field :password_confirmation, placeholder: "Confirme a senha", required: true %>
+  </div>
+
+  <div>
+    <%= f.submit "Cadastrar" %>
+  </div>
+<% end %>

@@ -20,10 +20,18 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload" %>
   </head>
 
   <body>
-    <%= yield %>
+    <nav>
+      <%= link_to "Home", root_path %>
+      <%= link_to "Cadastrar", signup_path %>
+      <%= link_to "Login", login_path %>
+      <%= link_to "Logout", logout_path, method: :delete, data: { confirm: "Tem certeza que quer sair?" } %>
+    </nav>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center">
+      <%= yield %>
+    </div>
   </body>
 </html>

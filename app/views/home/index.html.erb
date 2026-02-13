@@ -1,0 +1,57 @@
+<head>
+<%= javascript_include_tag "books", defer: true %>
+</head>
+<style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    background-color: green-300;
+    width: 100%;
+    height: 100%;
+    margin-top: 60px;
+    justify-content: space-between;
+    align-items: center;
+}
+</style>
+
+<body class="container">
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <h1>Sua estante digital, de qualquer lugar.</h1>
+
+    <p>
+      Encontre milhares de títulos em segundos e mantenha um histórico detalhado 
+      de todas as suas aventuras literárias.
+    </p>
+
+    <!-- Barra de busca em destaque -->
+    <div class="search-container">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Digite o título do livro" />
+      <button id="search-btn">Buscar</button>
+    </div>
+
+    <ul id="search-results"></ul>
+
+    <div class="cta">
+      <a href="#search-input">Começar a pesquisar</a>
+      <a href="<%= signup_path %>">Criar minha lista gratuita</a>
+    </div>
+  </div>
+
+  <!-- LISTA DE LIVROS CADASTRADOS -->
+  <div class="books-section">
+    <h3>Livros cadastrados</h3>
+
+    <ul id="read-books-list">
+      <% @user_books.each do |book| %>
+        <li data-id="<%= book.id %>">
+          <%= book.title %> — <%= book.author %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</body>

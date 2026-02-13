@@ -1,0 +1,21 @@
+<h2>Login</h2>
+
+<%= form_with url: login_path, method: :post, local: true do |f| %>
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email, placeholder: "Digite seu email", required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password %><br>
+    <%= f.password_field :password, placeholder: "Digite sua senha", required: true %>
+  </div>
+
+  <div>
+    <%= f.submit "Entrar" %>
+  </div>
+<% end %>
+
+<p>
+  Não tem conta? <%= link_to "Cadastre-se", new_user_path %>
+</p>
