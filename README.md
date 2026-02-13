@@ -5,20 +5,28 @@ application up and running.
 
 Things you may want to cover:
 
-* Ruby version
+- Ruby version
+  ruby 4.0.1
+  - rails version
+    Rails 8.1.2
 
-* System dependencies
+- System dependencies
+  bundle install
 
-* Configuration
+- Initiate server
+  rails server
 
-* Database creation
+- Database creation
+  rails db:create
 
-* Database initialization
+- Database initialization
+  rails db:migrate
 
-* How to run the test suite
+- How to run the test suite
+  rails test
 
-* Services (job queues, cache servers, search engines, etc.)
+- Services (job queues, cache servers, search engines, etc.)
 
-* Deployment instructions
+- Deployment instructions
 
-* ...
+- ...
