@@ -1,57 +1,173 @@
 <head>
-<%= javascript_include_tag "books", defer: true %>
+  <%= javascript_include_tag "books", defer: true %>
 </head>
+
 <style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f4fb;
+    margin: 0;
+    padding: 0;
+    color: #3a1f5c;
+  }
+
   .container {
     display: flex;
     flex-direction: column;
-    background-color: green-300;
-    width: 100%;
-    height: 100%;
-    margin-top: 60px;
-    justify-content: space-between;
     align-items: center;
-}
+    padding: 40px 20px;
+  }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #5a2d82;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: #6b3a9a;
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+  }
+
+  .search-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  #search-input {
+    width: 300px;
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  #search-btn {
+    background-color: #B49FEB;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  #search-btn:hover {
+    background-color: #9e3fe0;
+  }
+
+  .cta a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    background-color: #B49FEB;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+  }
+
+  .cta a:hover {
+    background-color: #9e3fe0;
+  }
+
+  .books-section {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .books-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 8px;
+    gap: 8px;
+    padding: 20px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .books-column h2 {
+    text-align: center;
+    color: #5a2d82;
+    margin-bottom: 10px;
+  }
+
+  .books-column ul {
+    list-style: none;
+    padding: 0;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .books-column li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 5px;
+    gap: 8px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .books-column button {
+    background-color: #B49FEB;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+  .books-column button:disabled {
+    background-color: #ccc;
+    cursor: default;
+  }
 </style>
 
-<body class="container">
+<body>
+  <div class="container">
 
-  <!-- HERO SECTION -->
-  <div class="hero">
-    <h1>Sua estante digital, de qualquer lugar.</h1>
+    <div class="hero">
+      <h1>Sua estante digital, de qualquer lugar</h1>
+      <p>
+        Descubra novos títulos, organize suas leituras e acompanhe seu progresso literário
+        em uma estante digital totalmente interativa.
+      </p>
 
-    <p>
-      Encontre milhares de títulos em segundos e mantenha um histórico detalhado 
-      de todas as suas aventuras literárias.
-    </p>
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="Digite o título do livro" />
+        <button id="search-btn">Buscar</button>
+      </div>
 
-    <!-- Barra de busca em destaque -->
-    <div class="search-container">
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Digite o título do livro" />
-      <button id="search-btn">Buscar</button>
+      <div class="cta">
+        <a href="<%= signup_path %>">Criar minha lista gratuita</a>
+      </div>
     </div>
 
-    <ul id="search-results"></ul>
+    <div class="books-section">
+      <div class="books-column">
+        <h2>Resultados da Busca</h2>
+        <ul id="search-results"></ul>
+      </div>
 
-    <div class="cta">
-      <a href="#search-input">Começar a pesquisar</a>
-      <a href="<%= signup_path %>">Criar minha lista gratuita</a>
+     
     </div>
-  </div>
 
-  <!-- LISTA DE LIVROS CADASTRADOS -->
-  <div class="books-section">
-    <h3>Livros cadastrados</h3>
-
-    <ul id="read-books-list">
-      <% @user_books.each do |book| %>
-        <li data-id="<%= book.id %>">
-          <%= book.title %> — <%= book.author %>
-        </li>
-      <% end %>
-    </ul>
   </div>
 </body>

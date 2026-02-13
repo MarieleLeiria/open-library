@@ -5,8 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const userBooksUl = document.getElementById("user-books");
 
   // Variáveis iniciais passadas pelo Rails via ERB no layout ou na view
-  const userBookIds = window.userBookIds || [];
   const currentUserId = window.currentUserId;
+  const userBookIds = window.userBookIds || [];
   const savedBooks = window.savedBooks || [];
 
   // Função para adicionar livro à lista do usuário
@@ -60,9 +60,9 @@ document.addEventListener("DOMContentLoaded", () => {
     books.forEach(book => {
       const div = document.createElement("div");
       div.innerHTML = `
-        <strong>${book.title}</strong> - ${book.author || "Autor desconhecido"}
-        <button ${userBookIds.includes(book.id.toString()) ? "disabled=true" : ""} data-id="${book.id}">Selecionar</button>
-      `;
+      <strong>${book.title}</strong> - ${book.author || "Autor desconhecido"}
+      <button ${userBookIds.includes(book.open_library_id) ? "disabled=true" : ""} data-id="${book.open_library_id}">Selecionar</button>
+    `;
       searchResults.appendChild(div);
 
       const btn = div.querySelector("button");
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
           },
           body: JSON.stringify({
-            book_id: book.id,
+            book_id: book.open_library_id,
             title: book.title,
             author: book.author || "Autor desconhecido",
             year: book.year || null
@@ -82,9 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         btn.disabled = true;
-        userBookIds.push(book.id.toString());
+        userBookIds.push(book.open_library_id);
         addBookToList({
-          book_id: book.id,
+          book_id: book.open_library_id,
           title: book.title,
           author: book.author || "Autor desconhecido"
         });

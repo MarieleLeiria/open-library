@@ -1,27 +1,41 @@
-<h2>Cadastro</h2>
+<div style="display: flex; flex-direction: column; align-items: center; font-family: Arial, sans-serif; color: #5a2d82;">
 
-<%= form_with model: @user, url: signup_path, method: :post, local: true do |f| %>
-  <div>
-    <%= f.label :name %><br>
-    <%= f.text_field :name, placeholder: "Nome", required: true %>
+  <div style="text-align: center; max-width: 500px; margin-bottom: 20px;">
+    <h2>Cadastro</h2>
+    <p style="font-size: 16px; color: #4a2a70;">
+      Entre no mundo dos livros! Cadastre-se e organize suas leituras, descubra novos autores e acompanhe sua estante digital de qualquer lugar.
+    </p>
   </div>
 
-  <div>
-    <%= f.label :email %><br>
-    <%= f.email_field :email, placeholder: "E-mail", required: true %>
-  </div>
+  <%= form_with model: @user, url: signup_path, method: :post, local: true, html: { style: "display: flex; flex-direction: column; gap: 20px; width: 350px;" } do |f| %>
 
-  <div>
-    <%= f.label :password %><br>
-    <%= f.password_field :password, placeholder: "Senha", required: true %>
-  </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-start;">
+      <%= f.label :name, "Nome", style: "margin-bottom: 5px;" %>
+      <%= f.text_field :name, placeholder: "Seu nome", required: true, style: "width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
+    </div>
 
-  <div>
-    <%= f.label :password_confirmation %><br>
-    <%= f.password_field :password_confirmation, placeholder: "Confirme a senha", required: true %>
-  </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-start;">
+      <%= f.label :email, "E-mail", style: "margin-bottom: 5px;" %>
+      <%= f.email_field :email, placeholder: "Seu e-mail", required: true, style: "width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
+    </div>
 
-  <div>
-    <%= f.submit "Cadastrar" %>
-  </div>
-<% end %>
+    <div style="display: flex; flex-direction: column; align-items: flex-start;">
+      <%= f.label :password, "Senha", style: "margin-bottom: 5px;" %>
+      <%= f.password_field :password, placeholder: "Digite sua senha", required: true, style: "width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: flex-start;">
+      <%= f.label :password_confirmation, "Confirme a senha", style: "margin-bottom: 5px;" %>
+      <%= f.password_field :password_confirmation, placeholder: "Repita sua senha", required: true, style: "width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
+    </div>
+
+    <div style="width: 100%; text-align: center;">
+      <%= f.submit "Cadastrar", style: "padding: 12px 20px; background-color: #B49FEB; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;" %>
+    </div>
+
+  <% end %>
+
+  <p style="margin-top: 20px; font-size: 14px; color: #4a2a70;">
+    Já tem conta? <%= link_to "Faça login", login_path, style: "color: #B49FEB; font-weight: bold;" %>
+  </p>
+</div>

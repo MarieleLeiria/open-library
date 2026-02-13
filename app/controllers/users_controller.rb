@@ -35,21 +35,21 @@ class UsersController < ApplicationController
 
   # Adiciona livro ao usuário
   def add_book
-    @user = User.find(params[:id])
-    book_params = params.permit(:book_id, :title, :author, :year)
+  @user = User.find(params[:id])
+  book_params = params.permit(:book_id, :title, :author, :year)
 
-    # Primeiro encontra ou cria o livro
-    book = Book.find_or_initialize_by(open_library_id: book_params[:book_id])
-    book.title = book_params[:title]
-    book.author = book_params[:author]
-    book.year = book_params[:year]
-    book.save!
-
-    # Associa o livro ao usuário (evita duplicar)
-    @user.books << book unless @user.books.exists?(book.id)
-
-    render json: { success: true, book: book }
+  # Encontra ou cria o livro (único no sistema)
+  book = Book.find_or_create_by(open_library_id: book_params[:book_id]) do |b|
+    b.title = book_params[:title]
+    b.author = book_params[:author]
+    b.year = book_params[:year]
   end
+
+  # Associa via join table se ainda não estiver associado
+  @user.books << book unless @user.books.exists?(book.id)
+
+  render json: { success: true, book: book }
+end
 
   private
 

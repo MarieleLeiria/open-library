@@ -12,6 +12,10 @@
 
 
 body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     font-family: Arial, sans-serif;
     overflow-x: hidden;
     background-color: green-300;
@@ -20,18 +24,7 @@ body {
     text-align: center;
 }
 
-nav {
-    background-color: #333;
-    color: white;
-    margin-bottom: 10px;
-    flex-direction: row;
-    position: fixed;
-    width: 100%;
-    align-items: center;
-    height: 40px;
-    gap: 12px;
-    display: flex;
-}
+
 
 nav a {
     color: white;

@@ -1,21 +1,38 @@
 
-<h1>Olá <%= current_user.name %>!</h1>
+<h1 style="text-align: center; color: #5a2d82;">Olá <%= current_user.name %>!</h1>
 
-<input type="text" id="search-input" placeholder="Digite o nome do livro">
-<button id="search-button">Buscar</button>
+<div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; align-items: center;">
+  <input type="text" id="search-input" placeholder="Digite o nome do livro"
+    style="width: 300px; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+  <button id="search-button"
+    style="padding: 10px 20px; background-color: #B49FEB; color: white; border: none; border-radius: 5px; cursor: pointer;">
+    Buscar
+  </button>
+</div>
+<div style="display: flex; justify-content: center; gap: 50px; align-items: flex-start; flex-wrap: wrap;">
 
-<h2>Resultados da Busca</h2>
-<div id="search-results"></div>
 
-<h2>Meus Livros</h2>
+ <div style="flex: 1; min-width: 300px; max-width: 400px;">
+    <h2 style="color: #5a2d82;">Resultados da Busca</h2>
+    <ul id="search-results" style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 10px;">
+    </ul>
+  </div>
 
- <ul id="user-books">
-  <% current_user.books.each do |book| %>
-    <li data-id="<%= book.open_library_id %>">
-      <%= book.title %> — <%= book.author %>
-    </li>
-  <% end %>
-</ul>
+ <div style="flex: 1; min-width: 300px; max-width: 400px;">
+    <h2 style="color: #5a2d82;">Meus Livros</h2>
+    <ul id="user-books" style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 10px;">
+      <% current_user.books.each do |book| %>
+        <li data-id="<%= book.open_library_id %>" style="display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #ddd;">
+          <span><%= book.title %> — <%= book.author %></span>
+          <button class="remove-book-btn" data-id="<%= book.open_library_id %>"
+            style="padding: 5px 10px; background-color: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Remover
+          </button>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
     
   <script>
 

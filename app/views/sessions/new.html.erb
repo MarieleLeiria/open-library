@@ -1,21 +1,21 @@
-<h2>Login</h2>
+<h2 style="text-align: center; color: #5a2d82;">Login</h2>
 
-<%= form_with url: login_path, method: :post, local: true do |f| %>
-  <div>
-    <%= f.label :email %><br>
-    <%= f.email_field :email, placeholder: "Digite seu email", required: true %>
+<%= form_with url: login_path, method: :post, local: true, html: { style: "max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px;" } do |f| %>
+   <div style="display: flex; flex-direction: column; align-items: flex-start;">
+    <%= f.label :email, "Email", style: "margin-bottom: 5px; font-weight: bold;" %>
+    <%= f.email_field :email, placeholder: "Digite seu email", required: true, style: "width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: flex-start;">
+    <%= f.label :password, "Senha", style: "margin-bottom: 5px; font-weight: bold;" %>
+    <%= f.password_field :password, placeholder: "Digite sua senha", required: true, style: "width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
   </div>
 
   <div>
-    <%= f.label :password %><br>
-    <%= f.password_field :password, placeholder: "Digite sua senha", required: true %>
-  </div>
-
-  <div>
-    <%= f.submit "Entrar" %>
+    <%= f.submit "Entrar", style: "background-color: #B49FEB; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%;" %>
   </div>
 <% end %>
 
-<p>
-  Não tem conta? <%= link_to "Cadastre-se", new_user_path %>
+<p style="text-align: center; margin-top: 15px;">
+  Não tem conta? <%= link_to "Cadastre-se", signup_path, style: "color: #B49FEB; font-weight: bold; text-decoration: none;" %>
 </p>
