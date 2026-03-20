@@ -68,5 +68,5 @@ end
 
 
 gem 'httparty'
-gem 'bcrypt', '~> 3.1.18'
+gem 'bcrypt', '~> 3.1.22'
 gem 'fiddle'
